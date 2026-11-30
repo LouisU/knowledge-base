@@ -1,7 +1,7 @@
 [TOC]
 
 # 深度学习笔记
-## 1 .python入门
+## 1. Python
 ### NumPy的使用
 主要用于数据运算。是主要的计算工具。
 ### Matplotlib的使用
@@ -416,11 +416,28 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 
 我们将用numpy来实现上图中的3层神经网络。输入层（第0层）有2个神经元，第1个隐藏层（第1层）有3个神经元，第2个隐藏层（第2层）有2个神经元，输出层（第3层）有2个神经
 
+> **符号定义**: 在神经网络中，约定以下符号的含义。右上角标代表所在层数(l层)，做下角标两个数字分别代表当前层(l层)的第i个神经元 与 前一层(l-1层)的第j个神经元。
+> 
+> $$
+> a_{i}^{(l)}: \text{第}l \text{层的第} i{个节点}
+> $$
+> 
+> $$
+> w_{ij}^{(l)}: \text{第}l-1 \text{层的第j个节点到第} l \text{层的第} i \text{个节点的权重}
+> $$
+>
+> 在神经网络中举例理解：
+> <div align="center">
+> <img src="../images/AI/shenjingwangluofuhao.png" alt="shenjingwangluofuhao" width="70%">
+> </div>
 
-$$
-w_{ij}^{(l)}: \text{weight from node } j \text{ of layer } l-1 \text{ to node } i \text{ of layer } l
-$$
 
+
+#### 各层间信号传递与实现
+
+<div align="center">
+<img src="../images/AI/di1cengdi2cengchuandi.png" alt="di1cengdi2cengchuandi" width="70%">
+</div>
 
 
 
