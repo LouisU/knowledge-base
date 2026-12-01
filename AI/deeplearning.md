@@ -24,7 +24,7 @@
 3. **工作原理**: 用两个输入一个输出感知机为例，x1, x2是输入信号，y是输出信号。w1, w2是权重。图中的○称为“神经元”或者“节点”。输入信号被送往神经元，会被乘以固定的权重并求和$w1*x1+w2*x2$。神经元会计算传送过来的信号总号，只有当这个总和超过了某个界限值时，才会输出1。这也称为”神经元被激活“。这里将这个界限值称为**阈值**θ。
 
 <div align="center">
-<img src="../images/AI/ganzhiji.png" alt="感知机" width="70%">
+<img src="../images/AI/ganzhiji.png" alt="感知机" width="50%">
 </div>
 
 
@@ -151,13 +151,13 @@ def OR(x1, x2):
 1. 从图行的角度来分析原因：
 
 <div align="center">
-<img src="../images/AI/xianxing.png" alt="线性" width="70%">
+<img src="../images/AI/xianxing.png" alt="线性" width="50%">
 </div>
 
 上图为或门，在坐标中直线很好的将或门的值(○和△)分开。即直线的左侧值为0，直线的右侧值为1.
 
 <div align="center">
-<img src="../images/AI/feixianxing.png" alt="feixianxing" width="70%">
+<img src="../images/AI/feixianxing.png" alt="feixianxing" width="50%">
 </div>
 
 而上图为异或门，在坐标轴上，无法用一条直线将○和△分开。所以，可以得出无法用线性方程表示异或门。
@@ -183,13 +183,13 @@ $$ w1 =1, w2 =1 且 w1+w2=0 不存在 $$
 我们可以通过组合与门、与非门、或门来表示异或门。以下分别为与门、与非门、或门的符号。
 
 <div align="center">
-<img src="../images/AI/sanmen.png" alt="sanmen" width="70%">
+<img src="../images/AI/sanmen.png" alt="sanmen" width="50%">
 </div>
 
 用三个电门组成异或门，如下图：
 
 <div align="center">
-<img src="../images/AI/yihuomen.png" alt="yihuomen" width="70%">
+<img src="../images/AI/yihuomen.png" alt="yihuomen" width="50%">
 </div>
 
 其真值表可以表示如下，因为除了输入(x1,x2)和输出y之外，还多了一层(s1,s2)，所以真值表也将表示出s1,s2的值。
@@ -204,7 +204,7 @@ $$ w1 =1, w2 =1 且 w1+w2=0 不存在 $$
 相当于通过三个电门的组合，实现了线性无法表示的分割，如图示：
 
 <div align="center">
-<img src="../images/AI/yihuomenshixian.png" alt="yihuomenshixian" width="70%">
+<img src="../images/AI/yihuomenshixian.png" alt="yihuomenshixian" width="50%">
 </div>
 
 
@@ -243,7 +243,7 @@ def XOR(x1, x2):
 #### 继续展开感知机, 引出激活函数
 
 <div align="center">
-<img src="../images/AI/ganzhiji.png" alt="ganzhiji" width="70%">
+<img src="../images/AI/ganzhiji.png" alt="ganzhiji" width="50%">
 </div>
 
 
@@ -276,7 +276,7 @@ $$
 
 **作用过程**: 输入信号(x1, x2)与权重(w1,w2)和偏置b进行了加权总和后，记为a。h()函数将a转换成输出y。**h()函数中的运算逻辑是重点**。如下图.
 
-<img src="../images/AI/jihuohanshu.png" alt="激活函数的作用" style="display:block; margin:0 auto; width:70%; clear:both;">
+<img src="../images/AI/jihuohanshu.png" alt="激活函数的作用" style="display:block; margin:0 auto; width:50%; clear:both;">
 
 #### 激活函数是理解感知机和神经网络的桥梁
 
@@ -330,7 +330,7 @@ plt.show()
 从图行可以看出，当输入小于0时，输出为0; 当输入超过0时，输出为1。函数的变化规律可见为瞬间跃升的函数，也称为阶跃函数。
 
 <div align="center">
-<img src="../images/AI/jieyuehanshu.png" alt="jieyuehanshu" width="70%">
+<img src="../images/AI/jieyuehanshu.png" alt="jieyuehanshu" width="50%">
 </div>
 
 
@@ -358,13 +358,13 @@ plt.show()
 从输出图形可以看出，sigmoid函数光滑，处处可导。是神经网络常用的激活函数。
 
 <div align="center">
-<img src="../images/AI/sigmoidtuxing.png" alt="sigmoidtuxing" width="70%">
+<img src="../images/AI/sigmoidtuxing.png" alt="sigmoidtuxing" width="50%">
 </div>
 
 **阶跃函数与sigmoid函数对比**
 
 <div align="center">
-<img src="../images/AI/jieyue_sigmoid.png" alt="jieyue_sigmoid" width="70%">
+<img src="../images/AI/jieyue_sigmoid.png" alt="jieyue_sigmoid" width="50%">
 </div>
 
 > 不同点：
@@ -401,7 +401,7 @@ def relu(x):
 ReLU函数如下图所示。当输入大于0时，直接输出该值；在输入小于等于0时，输出0。
 
 <div align="center">
-<img src="../images/AI/ReLU.png" alt="ReLU" width="70%">
+<img src="../images/AI/ReLU.png" alt="ReLU" width="50%">
 </div>
 
 ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常用的激活函数。 也是后文使用最多的激活函数。
@@ -428,7 +428,7 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 >
 > 在神经网络中举例理解：
 > <div align="center">
-> <img src="../images/AI/shenjingwangluofuhao.png" alt="shenjingwangluofuhao" width="70%">
+> <img src="../images/AI/shenjingwangluofuhao.png" alt="shenjingwangluofuhao" width="50%">
 > </div>
 
 
@@ -436,7 +436,7 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 #### 各层间信号传递与实现
 
 <div align="center">
-<img src="../images/AI/di1cengdi2cengchuandi.png" alt="di1cengdi2cengchuandi" width="70%">
+<img src="../images/AI/di1cengdi2cengchuandi.png" alt="di1cengdi2cengchuandi" width="50%">
 </div>
 
 
@@ -450,3 +450,15 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 > 感知机即便是复杂的函数也能够表达，但是其确定权重的工作，即确定合适的符合预期的输入输出的权重，还是由人工来进行。
 > 
 > 神经网络的出现，就刚好能解决这一问题。`神经网络的一个重要性质就是它可以自动地从数据中学习到合适的权重参数，而这个过程不需要人的介入。`
+
+
+为何要设定损失函数？既然我们的目标是获得使得准确率尽可能高的神经网络，为什么不把准确率作为指标？
+1. 准确率的计算公式为$accuracy=\frac{正确预测样本数}{总样本数}$，分子答对多少个一定是正整数。所以准确率是离散的。
+如果样本有5个，那么准确率为0, 0.2, 0.4, 0.6, 0.8, 1。 不存在0.5, 0.312这类的值。
+
+这是因为我们对前向预测后的概率 人为的做了一刀切的判断，0.481, 0.499, 0.511前两判定为0 后一个判定为1正确, 然后再计算准确率。相当于连续的数值压缩成了离散的准确率了。
+
+用这样的准确率 很难作为训练优化的指导，因为权重在一定区间范围内的变化，不一定会引起准确率的变化。w1从0.01-0.2的变化，可能只会让前向概率从0.2变化到0.49, 但是到了人为判断这依然是0。即如果只盯着准确率去优化权重的话，感受不到权重变化带来的 准确率的变化，不知道是调对了还是调错了。
+
+不用准确率，那么前向的概率呢, 它是连续的，也可以及时的反馈因为权重的变化而带来的变化？可以，那就是用前向概率和1去算差距。这样就是损失函数了。
+
