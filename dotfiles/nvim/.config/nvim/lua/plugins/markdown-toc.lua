@@ -21,7 +21,18 @@ return {
       end_text = "mtoc-end"
       -- An empty line is inserted on top and below the ToC list before the being
       -- wrapped with the fence texts, same as vim-markdown-toc.
-    }
+    },
+    toc_list = {
+      -- string or list of strings (for cycling)
+      -- If cycle_markers = false and markers is a list, only the first is used.
+      -- You can set to '1.' to use a automatically numbered list for ToC (if
+      -- your markdown render supports it).
+      markers = {'*', '1.'},
+      cycle_markers = true,
+      -- Example config for cycling markers:
+      ----- markers = {'*', '+', '-'},
+      ----- cycle_markers = true,
+    },
   },
   keys = {
     { "<leader>toc", "<cmd>Mtoc<cr>", desc = "Markdown TOC generate / update" },
