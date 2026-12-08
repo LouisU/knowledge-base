@@ -17,7 +17,7 @@
     * [原因分析](#原因分析)
     * [多层感知机](#多层感知机)
     * [启发与思考](#启发与思考-1)
-* [3. 神经网络](#3-神经网络)
+* [3. 神经网络的推理 -- 前向的理论与实现](#3-神经网络的推理----前向的理论与实现)
   * [从感知机过度到神经网络](#从感知机过度到神经网络)
     * [继续展开感知机, 引出激活函数](#继续展开感知机-引出激活函数)
     * [激活函数的定义与作用](#激活函数的定义与作用)
@@ -31,8 +31,22 @@
     * [各层间信号传递与实现](#各层间信号传递与实现)
       * [从第0层到第1层的信号传递过程](#从第0层到第1层的信号传递过程)
       * [从第1层到第2层的信号传递过程](#从第1层到第2层的信号传递过程)
-  * [输出层的设计- softmax函数 直出函数 ](#输出层的设计--softmax函数-直出函数-)
-* [4. 神经网络的学习 -- 发生在神经网络中的学习](#4-神经网络的学习----发生在神经网络中的学习)
+      * [从第2层到第3层的信号传递过程](#从第2层到第3层的信号传递过程)
+      * [3层神经网络的代码实现小结](#3层神经网络的代码实现小结)
+  * [输出层的设计](#输出层的设计)
+    * [解决回归问题时输出层的激活函数 -- 恒等函数](#解决回归问题时输出层的激活函数----恒等函数)
+    * [解决分类问题时输出层的激活函数 -- softmax函数](#解决分类问题时输出层的激活函数----softmax函数)
+    * [softmax函数的特征](#softmax函数的特征)
+    * [softmax函数实现时的问题及解决方](#softmax函数实现时的问题及解决方)
+      * [softmax的超大值问题](#softmax的超大值问题)
+      * [超大值问题的解决方案](#超大值问题的解决方案)
+      * [解决方案的代码实现](#解决方案的代码实现)
+    * [输出层的神经元数量](#输出层的神经元数量)
+  * [神经网络推理应用 -- 手写数字识别](#神经网络推理应用----手写数字识别)
+    * [MNIST数据集](#mnist数据集)
+    * [用MNIST数据集进行推理](#用mnist数据集进行推理)
+    * [批处理](#批处理)
+* [4. 神经网络的学习 -- 后向的理论和实现 ](#4-神经网络的学习----后向的理论和实现-)
   * [从数据中学习](#从数据中学习)
     * [数据驱动](#数据驱动)
 * [5. 误差反向传播法](#5-误差反向传播法)
@@ -284,7 +298,7 @@ def XOR(x1, x2):
 > 2. 多层感知机实际上可以实现更复杂的问题。甚至可以实现计算机。且只需要2层即可表述计算机。这里不是重点，不过多探讨。
 
 
-# 3. 神经网络
+# 3. 神经网络的推理 -- 前向的理论与实现
 > 本章学习目标：
 > 
 > 了解神经网络的概述，重点关注神经网络识别时的处理。
@@ -493,7 +507,7 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 ### 各层间信号传递与实现
 #### 从第0层到第1层的信号传递过程
 
-1. 从输入第0层到第1层的第1个神经元的信号传递过程, 如下图：
+1. 从输入层第0层到第1层的第1个神经元的信号传递过程, 如下图：
 
 <div align="center">
 <img src="../images/AI/di1cengdi2cengchuandi.png" alt="di1cengdi2cengchuandi" width="50%">
@@ -501,7 +515,7 @@ ReLU函数(Rectified Linear Unit--修正线性单元)是现代神经网络最常
 
 > 上图增加了表示偏置的神经元1。请注意，偏置的右下角的索引号只有一个。这个索引是指向后一层的神经节点位置。前一层因为只有一个偏置神经元, 所以右下角没有索引号。
 > 
-> 总结: 偏置神经元在前一层只有一个，所以不需要索引号前一层，而有的唯一一个索引号是用于索引后一层神经元节点。
+> 总结: 偏置神经元在前一层只有一个，所以不需要索引号指向前一层的节点，而需要一个索引号是用于指向后一层的节点。
 > 
 
 2. 第1层第1个神经元的加权和数学公式如下：
@@ -595,11 +609,326 @@ Z2 = sigmoid(A2) # [0.62624937 0.7710107 ]
 
 ```
 
+#### 从第2层到第3层的信号传递过程
+<div align="center">
+<img src="../images/AI/di3cengdaoshuchuceng.png" alt="di3cengdaoshuchuceng" width="50%">
+</div>
 
 
-## 输出层的设计- softmax函数 直出函数 
 
-# 4. 神经网络的学习 -- 发生在神经网络中的学习
+除了输出层的激活函数与隐藏层有所不同，第2层到输出层的信号传递和之前的实现基本相同。
+```python
+def identity_function(x):
+    return x
+
+W3 = np.array([[0.1, 0.3], [0.2, 0.4]])
+B3 = np.array([0.1, 0.2])
+A3 = np.dot(Z2, W2) + B3  # [0.31682708 0.69627909]
+Y = identity_function(A3) # [0.31682708 0.69627909])
+
+```
+输出层的激活函数区分与隐藏层的激活函数用σ()表示。隐藏层的激活函数用h()表示。
+
+这次输出层的激活函数的实现用的是恒等函数，即什么都没做，只是把输出透传。此处identity_function没并非没必要定义，一是为了和之前层的流程保持一致，二是本节重点理解3层网络的向前传递所以弱化输出层的复杂性。后面章节会单独介绍输出层的激活函数。
+
+#### 3层神经网络的代码实现小结
+```python
+import numpy as np
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def identity_function(x):
+    return x
+
+def init_network():
+    network = {}
+    network['W1'] = np.array([[0.1, 0.3, 0.5], [0.2, 0.4, 0.6]])
+    network['B1'] = np.array([0.1, 0.2, 0.3])
+    network['W2'] = np.array([[0.1, 0.4], [0.2, 0.5], [0.3, 0.6]])
+    network['B2'] = np.array([0.1, 0.2])
+    network['W3'] = np.array([[0.1, 0.3], [0.2, 0.4]])
+    network['B3'] = np.array([0.1, 0.2])
+    return network
+
+def forword(network, x):
+
+    W1, W2, W3 = network["W1"], network["W2"], network["W3"]
+    B1, B2, B3 = network["B1"], network["B2"], network["B3"]
+
+    A1 = np.dot(x, W1) + B1
+    Z1 = sigmoid(A1)
+
+    A2 = np.dot(Z1, W2) + B2
+    Z2 = sigmoid(A2)
+
+    A3 = np.dot(Z2, W3) + B3
+    Y = identity_function(A3)
+
+    return Y
+
+X = np.array([1.0, 0.5])
+network = init_network()
+Y = forword(network, X)
+print(Y) # [0.31682708 0.69627909]
+
+```
+
+至此，神经网络的前向处理的实现就完成了。
+
+
+## 输出层的设计
+本节我们将神经网络的输出层单独提去出来聊聊。神经网络想要解决什么问题，需要根据问题来确定输出层的激活函数、也需要根据问题来确定输出层的神经元数量。
+> 机器学习的问题大致可以分为两类：分类问题 和 回归问题。
+> 
+> 分类问题： 判断数据属于哪一类别的问题。比如判断图像中的人是男性还是女性 是分类问题。
+> 
+> 回归问题： 预测一个(连续的)数值的问题。比如根据一个人的图像预测人的体重 是回归问题。
+
+神经网络可以用在分类问题和回归问题这两类问题上，不过需要根据情况改变输出层的激活函数。一般而言，回归问题用恒等函数，分类问题用softmax函数。
+### 解决回归问题时输出层的激活函数 -- 恒等函数
+恒等函数对输入的信息不加任何处理，按原样输出。每个恒等函数的输出$y_{k}$ 直接原样 输出$a_{k}$。可见$y_{1}$与$a_{2}$、 $y_{2}$无关。
+
+<div align="center">
+<img src="../images/AI/hengdenghanshu.png" alt="hengdenghanshu" width="50%">
+</div>
+
+
+### 解决分类问题时输出层的激活函数 -- softmax函数
+
+$$
+y_{k}
+=
+\frac{e^{ a_{ k } }}{\sum_{i=1}^n e^{ a_{ i }}}
+$$
+
+softmax函数的分子是输入信号$a_{k}$的指数函数，分母是所有输入信号的指数函数的和。用图表示softmax函数的话，单个softmax函数的输出($y_{1}$)与所有的输入信号($a_{1}$、$a_{2}$、$a_{3}$)相连(相关)。
+
+<div align="center">
+<img src="../images/AI/softmaxhanshu.png" alt="softmaxhanshu" width="50%">
+</div>
+
+
+### softmax函数的特征
+1. softmax函数的输出是0到1之间的实数。
+2. softmax函数的输出的总和是1。所以通常把softmax的输出解释为概率。输出为$y_{0},y_{1},y_{2}=(0.018, 0.245, 0.737)$时，$y_{2}$的概率为74%, 最大，所以答案是第2个类别。
+3. softmax函数保留的输入的大小关系。$e^{x}$指数函数是单调递增的函数，所以它不会改变输入的大小关系。即$a_{1}$比$a_{2}$大时，$y_{1}$也是比$y_{2}$大的。 一般而言，神经网络只把输出值最大的神经元对应的类别作为识别结果，而用不用softmax函数，都不会改变最大的神经元的位置。所以，为了减少不必要的运算，在推理阶段不使用softmax函数。 而在学习阶段，输出层会用到softmax函数。
+
+### softmax函数实现时的问题及解决方
+#### softmax的超大值问题
+
+softmax函数实现的是指数运算，函数的值很容易变得非常大。$e^{10}$的值会超过20000, $e^{100}会变成一个后面有40多个0的超大值，$e^{1000}$的结果就更可想而知。分子超大，分母更大，在超大值之间进行除法运算，结果容易出现不确定性。
+
+另外，计算机处理”数“时，数值必须在4字节或8字节的有限数据宽度内。这意味着数存在有效位数，也就是说，可以表示的数值范围是有限的。因此，当出现超大数值时，计算机无法表示。这个问题称为溢出，计算机在进行运算时常常需要注意。
+
+```python
+import numpy as np
+a = np.array([1010, 1000, 990])
+print(np.exp(a) / np.sum(np.exp(a))) # [nan nan nan]
+
+```
+
+
+
+#### 超大值问题的解决方案
+
+为了解决溢出问题，在分子和分母上都乘上C这个任意常数。然后把这个C移动到指数函数中，记为$logC$。最后，把$logC$替换为另一个符号$C^{'}$。
+
+$$
+y_{k}
+=
+\frac{e^{ a_{ k } }}{\sum_{i=1}^n e^{ a_{ i }}}
+=
+\frac{Ce^{ a_{ k } }}{C\sum_{i=1}^n e^{ a_{ i }}}
+=
+\frac{e^{ a_{ k } + logC }}{\sum_{i=1}^n e^{ a_{ i }+ logC}}
+=
+\frac{e^{ a_{ k } + C^{'} }}{\sum_{i=1}^n e^{ a_{ i }+ C^{'}}}
+$$
+这里的$C^{'}$可以使用任何值，但是为了防止溢出，一般会使用输入信号中的最大值。
+
+#### 解决方案的代码实现
+```python
+c = np.max(a)
+print(a - c) # [  0 -10 -20]
+print(np.exp(a - c) / np.sum(np.exp(a - c))) # [9.99954600e-01 4.53978686e-05 2.06106005e-09]
+```
+整理成独立的softmax函数:
+```python
+import numpy as np
+
+def softmax(a):
+    c = np.max(a)
+    exp_a = np.exp(a - c)
+    sum_exp_a = np.sum(exp_a)
+    y = exp_a / sum_exp_a
+    return y
+
+
+a = np.array([1010, 1000, 990])
+print(softmax(a)) # [9.99954600e-01 4.53978686e-05 2.06106005e-09]
+```
+
+### 输出层的神经元数量
+输入层的神经元数量根据待解决的问题来决定。
+
+对于分类问题，输出层的神经元数量一般为类别的数量。比如预测图中的数字0到9的问题，输出层的神经元数量为10个。
+
+对于回归问题，输出层的神经元数量根据预测的目标值数量而定。比如预测体重，那么输出层1个神经元。如果预测温度+湿度，那么输出层2个神经元。
+
+## 神经网络推理应用 -- 手写数字识别
+介绍完神经网络的结构之后，我们来试着解决实际的问题--判断图片中的手写数字是0到9的哪个数。我们假设神经网络的学习阶段已经结束，我们使用学习到的权重参数，实现神经网络的推理过程。推理过程也称为神经网络的**前向传播**。
+
+> 神经网络是先使用训练数据进行权重参数的学习，然后再使用权重参数进行推理。前一个阶段时学习阶段，后一个阶段时推理节点。学习阶段的理论和实现在后面章节展开，本节我们实现推理阶段。
+>
+### MNIST数据集
+MNIST是机器学习领域最有名的数据集之一。
+
+MNIST数据集是有0到9的数字图像构成。训练图像有6万张，测试图像有1万张。
+
+<div align="center">
+<img src="../images/AI/MNISTtuxiang.png" alt="MNISTtuxiang" width="50%">
+</div>
+
+MNIST的每张图像数据都是28像素X28像素，各像素的取值在0到255之间。每个像素图像的标签都是0-9这样的数字，来说明图像的真值。
+
+```python
+import sys, os
+sys.path.append(os.pardir) # 为了导入父目录中的文件而进行的设定
+from dataset.mnist import load_mnist # 加载数据的函数
+
+(x_train, t_train), (x_test, t_test) = load_mnist(
+    flatten=True, normalize=False
+) # 将训练集 和 测试集 加载出来
+# 参数flatten=True表示1x28X28三维数组平铺成一维数组
+# 参数normalize=True表示将输入图像数据正规化为0.0-1.0的值。
+
+print(x_train.shape) # (60000, 784)
+print(t_train.shape) # (60000,)
+print(x_train.shape) # (10000, 784)
+print(t_train.shape) # (10000,)
+
+
+from PIL import Image
+def img_show(img):
+    # 将numpy数组转换为PIL用的数据对象
+    pil_img = Image.fromarray(np.uint8(img)) 
+    pil_img.show()
+
+img = x_train[0]
+label = t_train[0]
+print(label) # 5
+print(img.shape) #(784,)
+
+# 数据变成28x28数组后，再展示
+img = img.reshape(28, 28)
+print(img.shape) # (28, 28)
+img_show(img)
+
+```
+
+最终展示的图片如下:
+
+<div align="center">
+<img src="../images/AI/xiangsushuzi.png" alt="xiangsushuzi" width="50%">
+</div>
+以上为MNIST数据集的了解，下面进入到主题：用MNIST数据集来实现模型推荐。
+
+
+### 用MNIST数据集进行推理
+下面我们来实现推理, 主要步骤：
+1. 加载MNIST测试数据集
+2. 加载已经训练好的参数权重
+3. 构建神经网络
+
+```python
+import pickle
+from dataset.mnist import load_mnist
+import numpy as np
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def softmax(a):
+    c = np.max(a)
+    exp_a = np.exp(a - c)
+    sum_exp_a = np.sum(exp_a)
+    y = exp_a / sum_exp_a
+    return y
+
+def get_data():  # 定义 从mnist数据集中获取测试数据集 函数
+    (x_train, t_train), (x_test, t_test) = load_mnist(
+        normalize=True, flatten=True, one_hot_label=False
+    ) 
+    # 参数one_hot_label=False证明每个t_test[i]中存放的是图像对应的正确的数字标签(0-9)
+    # 否则t_test[i]将是十个元素的数组, 用1来表示正确解，0表示非正确解。比如[0,1,0,0,0,0,0,0,0,0]表示正确解为1。
+    return x_test, t_test
+
+
+def init_network():  # 定义 加载已经学习好的权重参数 函数
+    with open("sample_weight.pkl", "rb") as f:
+        network = pickle.load(f)
+    return network
+
+
+def predict(network, x):  # 构建神经网络推理 函数。根据权重参数，可知有3层神经网络
+    W1, W2, W3 = network["W1"], network["W2"], network["W3"]
+    b1, b2, b3 = network["b1"], network["b2"], network["b3"]
+
+    A1 = np.dot(x, W1) + b1
+    Z1 = sigmoid(A1)
+
+    A2 = np.dot(Z1, W2) + b2
+    Z2 = sigmoid(A2)
+
+    A3 = np.dot(Z2, W3) + b3
+    y = softmax(A3)
+
+    return y
+```
+
+以上三步后，还有两步：
+
+4. 推理
+5. 计算推理的准确率
+
+```python
+x, t = get_data()
+network = init_network()
+accuracy_cnt = 0
+
+for i in range(len(x)):  # len(x)=10000，对10000张图进行模型测试。
+    y = predict(network, x[i])
+    p = np.argmax(y)  # 获取概率最高的元素的索引
+    if p == t[i]:
+        accuracy_cnt += 1
+print("Accuracy:" + str(float(accuracy_cnt) / len(x)))
+# Accuracy:0.9352
+```
+以上我们完成了利用MNIST的测试集进行推理，并计算了该模型的准确率的实现过程。
+
+### 批处理
+上面的for循环中，predict(network, x[i])其中第2个入参是(784,), 可见是1个输入数据。for循环循环10000次，才能完成数据推理。
+
+当我们将一批数据打包，给推理函数处理，这样就是批处理。批处理对计算机的运算大有益处。一是大多数处理数值计算的库都进行了大型数组运算的优化。二是批处理一次性计算大型数组要比分开逐步计算各个小型数组速度更快。
+
+```python
+x, t = get_data()
+network = init_network()
+accuracy_cnt = 0
+batch_size = 100
+for i in range(0, len(x), batch_size):  # len(x)=10000，对10000张图进行模型测试。
+    x_batch = x[i:i+batch_size]
+    y_batch = predict(network, x_batch)
+    p = np.argmax(y_batch, axis=1)  # 获取概率最高的元素的索引
+    accuracy_cnt += np.sum(p == t[i:i+batch_size])
+
+print("Accuracy:" + str(float(accuracy_cnt) / len(x)))
+# Accuracy:0.9352
+```
+
+
+# 4. 神经网络的学习 -- 后向的理论和实现 
 > 引导：
 > 
 > 感知机即便是复杂的函数也能够表达，但是其确定权重的工作，即确定合适的符合预期的输入输出的权重，还是由人工来进行。但是那时的参数只有3个。而在实际的神经网络中，参数的数量成千上万，甚至上亿，想要人工决定这些参数的值是不可能的。
