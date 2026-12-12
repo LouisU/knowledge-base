@@ -10,11 +10,20 @@ $$
 ## 上标、下标与组合
 1. 上标符号：^ , 如: $x^4$
 2. 下标符号：_ , 如：$x_1$
-3. 组合符号: {} , 如：${16}_{8}{O2}_{+2}$ 
+3. 组合符号: {} , 如：${16}_{8}{O2}_{+2}$、$W_{12}^{(1)}$、$\lim_{x\to\infty}\frac{x}{y}$
 
 ## 字体与格式
+字体控制-将行内公式切换成显示样式，符号：\displaystyle，如：$\displaystyle \sum_{x \to \infty}^{y \to 0} xy$  `慎用` 
 
+字体控制-行内公式不使用\displaystyle, 如：$\sum_{x \to \infty}^{y \to 0} xy$  `正常` 
 
+字体控制-独行公式默认为显示样式，如： `正常` 
+
+$$
+\sum_{x \to \infty}^{y \to 0} xy
+$$
+
+> 可见行内公式使用`\displaystyle` 会拉高行高，文字排版会变松，不要滥用；
 
 ## 占位符
 1. 两个quad空格，符号：\qquad，如： $x\qquad y$
@@ -55,13 +64,34 @@ $$
 
 ## 高级运算
 
-
-
-
+1. 平均数运算，符号：\overline{算式}，如：$\overline{xyz}$
+2. 开二次方运算，符号：\sqrt{算式}，如：$\sqrt{x}$
+3. 开方运算，符号：\sqrt[开方数]{被开方数}，如：$\sqrt[3]{x+y}$
+4. 对数运算，符号：\log，如：$\log{x}$
+5. 极限运算，符号：\lim \to \infty \substack，如：$\lim_{x \to \infty} \frac{1}{x}=0$、$\lim_{ \substack{y \to 0\\x \to\infty}} xy$
+6. 极限运算，符号：\displaystyle \lim \to \infty \substack，如：$\displaystyle \lim_{x \to 0} f(x)$、$\displaystyle \lim_{x \to 0^+} f(x) = \infty$、$\displaystyle \lim_{y \to 0,x \to \infty} xy$
+7. 求和运算，符号：\sum \substack，如：$\sum{\substack{x \to \infty\\y\to 0}} xy$
+8. 求和运算，符号：\displaystyle \sum，如：$\displaystyle  \sum_{x \to \infty}^{y\to 0} xy$
+9. 积分运算，符号：\int \mathrm，如：$\int_{0}^{\infty}x\mathrm{d}x$
+10. 积分运算，符号：\displaystyle \int \mathrm，如：$\displaystyle \int_{0}^{\infty}x\mathrm{d}x$
+11. 微分运算，符号：\partial，如：$\frac{\partial x}{\partial y}$
+12. 矩阵表示，符号：\begin{matrix} \end{matrix} \begin{bmatrix} \begin{Bmatrix} \begin{pmatrix} \begin{vmatrix} ，如：$\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$, $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$, $\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$, $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$, $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$
+ 
 
 
 ## 逻辑运算
-
+1. 等于运算，符号：=，如：$x+y=z$
+2. 大于运算，符号：>，如：$x+y>z$
+3. 小于运算，符号：<，如：$x+y<z$
+4. 大于等于运算，符号：\geq，如：$x+y \geq z$
+5. 小于等于运算，符号：\leq，如：$x+y \leq z$
+6. 不等于运算，符号：\neq，如：$x+y \neq z$
+7. 不大于等于运算，符号：\ngeq，如：$x+y \ngeq z$
+8. 不大于等于运算，符号：\not\geq，如：$x+y \not\geq z$
+9. 不小于等于运算，符号：\nleq，如：$x+y \nleq z$
+10. 不小于等于运算，符号：\not\leq，如：$x+y\not\leq z$
+11. 约等于运算，符号：\approx，如：$x+y\approx z$
+12. 恒定等于运算，符号：\equiv，如：$x+y \equiv z$
 
 
 
