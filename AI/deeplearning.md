@@ -125,9 +125,6 @@ x1, x2是输入信号，y是输出信号。w1, w2是权重。图中的○称为�
 <img src="../images/AI/ganzhiji.png" alt="感知机" width="50%">
 </div>
 
-
-
-
 **公式:**
 
 $$
