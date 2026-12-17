@@ -10,12 +10,12 @@ $$
 ## 上标、下标与组合
 1. 上标符号： `^`，  如： `$x^4$` => $x^4$
 2. 下标符号： `_ `， 如： `$x_1$` => $x_1$
-3. 组合符号：`{}`， 如：${16}_{8}{O2}_{+2}$、$W_{12}^{(1)}$、$\lim_{x\to\infty}\frac{x}{y}$
+3. 组合符号：`{}`， 如：`${16}_{8}{O2}_{+2}$` => ${16}_{8}{O2}_{+2}$、`$W_{12}^{(1)}$` => $W_{12}^{(1)}$、`$\lim_{x\to\infty}\frac{x}{y}$` => $\lim_{x\to\infty}\frac{x}{y}$
 
 ## 字体与格式
-字体控制-将行内公式切换成显示样式，符号：\displaystyle，如：$\displaystyle \sum_{x \to \infty}^{y \to 0} xy$  `慎用` 
+字体控制-将行内公式切换成显示样式，符号：\displaystyle，如：`$\displaystyle \sum_{x \to \infty}^{y \to 0} xy$` => $\displaystyle \sum_{x \to \infty}^{y \to 0} xy$  `慎用` 
 
-字体控制-行内公式不使用\displaystyle, 如：$\sum_{x \to \infty}^{y \to 0} xy$  `正常` 
+字体控制-行内公式不使用\displaystyle, 如：`$\sum_{x \to \infty}^{y \to 0} xy$` => $\sum_{x \to \infty}^{y \to 0} xy$  `正常` 
 
 字体控制-独行公式默认为显示样式，如： `正常` 
 
