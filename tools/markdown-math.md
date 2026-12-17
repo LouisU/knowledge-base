@@ -15,7 +15,7 @@ $$
 ## 字体与格式
 字体控制-将行内公式切换成显示样式，符号：\displaystyle，如：`$\displaystyle \sum_{x \to \infty}^{y \to 0} xy$` => $\displaystyle \sum_{x \to \infty}^{y \to 0} xy$  `慎用` 
 
-字体控制-行内公式不使用\displaystyle, 如：$\sum_{x \to \infty}^{y \to 0} xy$  `正常` 
+字体控制-行内公式不使用\displaystyle, 如：`$\sum_{x \to \infty}^{y \to 0} xy$` => $\sum_{x \to \infty}^{y \to 0} xy$  `正常` 
 
 字体控制-独行公式默认为显示样式，如： `正常` 
 
