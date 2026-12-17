@@ -28,7 +28,7 @@ $$
 ## 占位符
 1. 两个quad空格，符号：`\qquad`，如： `$x\qquad y$` => $x\qquad y$
 2. 一个quad空格，符号：`\quad`，如： `$x\quad y$` => $x\quad y$ 
-3. 大空格，符号：`\`，如：``$x\ y$` => $x\ y$` => `$x\ y$` => $x\ y$
+3. 大空格，符号：`\`，如：`$x\ y$` => $x\ y$ 
 4. 中空格，符号：`\:`，如： `$x\: y$` => $x\: y$
 5. 小空格，符合：`\,`，如：`$x\, y$` => $x\, y$
 6. 没有空格，如`$xy$` => $xy$
@@ -36,11 +36,11 @@ $$
 
 ## 定界符与组合
 1. 括号，符号：` () \big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)`，如：`$()\big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)$` => $()\big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)$
-2. 中括号，符号：` []`，如：``$[x+y]$` => $[x+y]$` => `$[x+y]$` => $[x+y]$
+2. 中括号，符号：` []`，如：`$[x+y]$` => $[x+y]$ 
 3. 大括号，符号：` {}`，如：`${x+y}$` => ${x+y}$
 4. 自适应，符号：`\left左括号符 \right右括号符`，如：`$\left( x \right)$` => $\left( x \right)$, `$\left( xyz \right)$` => $\left( xyz \right)$, `$\left( \sum_{i=1}^n x_i \right)$` => $\left( \sum_{i=1}^n x_i \right)$, `$\left[ \frac{a}{b} \right]$` => $\left[ \frac{a}{b} \right]$, `$\left\{ f(x) \right\}$` => $\left\{ f(x) \right\}$, `$\left. \frac{\partial L}{\partial x} \right|_{x=0}$` => $\left. \frac{\partial L}{\partial x} \right|_{x=0}$
-5. 组合公式，符号：`{上位公式 \choose 下位公式}`，如：`${n+1 \choose k} = {n \choose k} + {n \choose k-1}$` => ${n+1 \choose k} = {n \choose k} + {n \choose k-1}$  ??
-6. 组合公式，符号：`{上位公式 \atop 下位公式}`，如：`${k_0,k_1,...>0 \atop k_0+k_1+...=n}$` => ${k_0,k_1,...>0 \atop k_0+k_1+...=n}$   ??
+5. 组合公式，符号：`{上位公式 \choose 下位公式}`，如：`${n+1 \choose k} = {n \choose k} + {n \choose k-1}$` => ${n+1 \choose k} = {n \choose k} + {n \choose k-1}$
+6. 组合公式，符号：`{上位公式 \atop 下位公式}`，如：`${k_0,k_1,...>0 \atop k_0+k_1+...=n}$` => ${k_0,k_1,...>0 \atop k_0+k_1+...=n}$
 
 > `括号符号用来界定左右，组合公式用在界定上下`
 
@@ -75,7 +75,7 @@ $$
 9. 积分运算，符号：`\int \mathrm`，如：`$\int_{0}^{\infty}x\mathrm{d}x$` => $\int_{0}^{\infty}x\mathrm{d}x$
 10. 积分运算，符号：`\displaystyle \int \mathrm`，如：`$\displaystyle \int_{0}^{\infty}x\mathrm{d}x$` => $\displaystyle \int_{0}^{\infty}x\mathrm{d}x$
 11. 微分运算，符号：`\partial`，如：`$\frac{\partial x}{\partial y}$` => $\frac{\partial x}{\partial y}$
-12. 矩阵表示，符号：`\begin{matrix} \end{matrix} \begin{bmatrix} \begin{Bmatrix} \begin{pmatrix} \begin{vmatrix} `，如：`$\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$` => $\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$, `$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$` => $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$, `$\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$` => $\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$, `$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$` => $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$, `$\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$` => $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$
+12. 矩阵表示，符号：`\begin{matrix} \end{matrix} \begin{bmatrix} \begin{Bmatrix} \begin{pmatrix} \begin{vmatrix} `，如：`$\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$` => $\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$ , `$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$` => $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$, `$\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$` => $\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$, `$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$` => $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$, `$\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$` => $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$
  
 
 
