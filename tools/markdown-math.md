@@ -75,7 +75,7 @@ $$
 9. 积分运算，符号：`\int \mathrm`，如：`$\int_{0}^{\infty}x\mathrm{d}x$` => $\int_{0}^{\infty}x\mathrm{d}x$
 10. 积分运算，符号：`\displaystyle \int \mathrm`，如：`$\displaystyle \int_{0}^{\infty}x\mathrm{d}x$` => $\displaystyle \int_{0}^{\infty}x\mathrm{d}x$
 11. 微分运算，符号：`\partial`，如：`$\frac{\partial x}{\partial y}$` => $\frac{\partial x}{\partial y}$
-12. 矩阵表示，符号：`\begin{matrix} \end{matrix} \begin{bmatrix} \begin{Bmatrix} \begin{pmatrix} \begin{vmatrix} `，如：`$\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$` => $\displaystyle \begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$ , `$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$` => $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$, `$\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$` => $\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$, `$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$` => $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$, `$\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$` => $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$
+12. 矩阵表示，符号：`\begin{matrix} \end{matrix} \begin{bmatrix} \begin{Bmatrix} \begin{pmatrix} \begin{vmatrix} `，如：`$\begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{matrix}$` => $\displaystyle \begin{matrix} 1 & 2 & 3 \\ 4 & 5 & 6\\ \end{matrix}$ , `$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$` => $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{bmatrix}$, `$\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$` => $\begin{Bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{Bmatrix}$, `$\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$` => $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{pmatrix}$, `$\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$` => $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6\\\end{vmatrix}$
  
 
 
