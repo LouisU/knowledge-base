@@ -1,7 +1,9 @@
 # Markdown的数学公式表达
 ## 行内与独行
 1. 行内公式将公式插入到本行内，符号：`$公式内容$`，如： `$xyz$` => $xyz$
+> github中行内公式的合法边界不是`$$`, 而是` $$` 或者 `$$`出现在一行的最顶格。后者比前者在前面多一个英文空格。
 2. 独行公式将公式插入到新的一行内，并且居中，符号：`$$公式内容$$`，如：
+
 
 $$
 xyz
@@ -10,7 +12,10 @@ $$
 ## 上标、下标与组合
 1. 上标符号： `^`，  如： `$x^4$` => $x^4$
 2. 下标符号： `_ `， 如： `$x_1$` => $x_1$
-3. 组合符号：`{}`， 如：`$16_{8}{O2}_{+2}$` => $16_{8}{O2}_{+2}$、`$W_{12}^{(1)}$` => $W_{12}^{(1)}$、`$\lim_{x\to\infty}\frac{x}{y}$` => $\lim_{x\to\infty}\frac{x}{y}$
+3. 组合符号：`{}`， 如：
+`$16_{8}{O2}_{+2}$` => $16_{8}{O2}_{+2}$
+`$W_{12}^{(1)}$` => $W_{12}^{(1)}$
+`$\lim_{x\to\infty}\frac{x}{y}$` => $\lim_{x\to\infty}\frac{x}{y}$
 
 ## 字体与格式
 字体控制-将行内公式切换成显示样式，符号：\displaystyle，如：`$\displaystyle \sum_{x \to \infty}^{y \to 0} xy$` => $\displaystyle \sum_{x \to \infty}^{y \to 0} xy$  `慎用` 
@@ -38,7 +43,13 @@ $$
 1. 括号，符号：` () \big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)`，如：`$()\big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)$` => $()\big( \big) \Big( \Big) \bigg( \bigg) \Bigg( \Bigg)$
 2. 中括号，符号：` []`，如：`$[x+y]$` => $[x+y]$ 
 3. 大括号，符号：` {}`，如：`${x+y}$` => ${x+y}$
-4. 自适应，符号：`\left左括号符 \right右括号符`，如：`$\left( x \right)$` => $\left( x \right)$, `$\left( xyz \right)$` => $\left( xyz \right)$, `$\left( \sum_{i=1}^n x_i \right)$` => $\left( \sum_{i=1}^n x_i \right)$, `$\left[ \frac{a}{b} \right]$` => $\left[ \frac{a}{b} \right]$, `$\left\{ f(x) \right\}$` => $\left\{ f(x) \right\}$, `$\left. \frac{\partial L}{\partial x} \right|_{x=0}$` => $\left. \frac{\partial L}{\partial x} \right|_{x=0}$
+4. 自适应，符号：`\left左括号符 \right右括号符`，如：
+`$\left( x \right)$` => $\left( x \right)$
+`$\left( xyz \right)$` => $\left( xyz \right)$
+`$\left( \sum_{i=1}^n x_i \right)$` => $\left( \sum_{i=1}^n x_i \right)$
+`$\left[ \frac{a}{b} \right]$` => $\left[ \frac{a}{b} \right]$
+`$\left\{ f(x) \right\}$` => $\left\{ f(x) \right\}$
+`$\left. \frac{\partial L}{\partial x} \right|_{x=0}$` => $\left. \frac{\partial L}{\partial x} \right|_{x=0}$
 5. 组合公式，符号：`{上位公式 \choose 下位公式}`，如：`${n+1 \choose k} = {n \choose k} + {n \choose k-1}$` => ${n+1 \choose k} = {n \choose k} + {n \choose k-1}$
 6. 组合公式，符号：`{上位公式 \atop 下位公式}`，如：`${k_0,k_1,...>0 \atop k_0+k_1+...=n}$` => ${k_0,k_1,...>0 \atop k_0+k_1+...=n}$
 
@@ -68,8 +79,13 @@ $$
 2. 开二次方运算，符号：`\sqrt{算式}`，如：`$\sqrt{x}$` => $\sqrt{x}$
 3. 开方运算，符号：`\sqrt[开方数]{被开方数}`，如：`$\sqrt[3]{x+y}$` => $\sqrt[3]{x+y}$
 4. 对数运算，符号：`\log`，如：`$\log{x}$` => $\log{x}$
-5. 极限运算，符号：`\lim \to \infty \substack`，如：`$\lim_{x \to \infty} \frac{1}{x}=0$` => $\lim_{x \to \infty} \frac{1}{x}=0$、`$\lim_{ \substack{y \to 0\\x \to\infty}} xy$` => $\lim_{ \substack{y \to 0\\x \to\infty}} xy$
-6. 极限运算，符号：`\displaystyle \lim \to \infty \substack`，如：`$\displaystyle \lim_{x \to 0} f(x)$` => $\displaystyle \lim_{x \to 0} f(x)$、`$\displaystyle \lim_{x \to 0^+} f(x) = \infty$` => $\displaystyle \lim_{x \to 0^+} f(x) = \infty$、`$\displaystyle \lim_{y \to 0,x \to \infty} xy$` => $\displaystyle \lim_{y \to 0,x \to \infty} xy$
+5. 极限运算，符号：`\lim \to \infty \substack`，如：
+`$\lim_{x \to \infty} \frac{1}{x}=0$` => $\lim_{x \to \infty} \frac{1}{x}=0$
+`$\lim_{ \substack{y \to 0\\x \to\infty}} xy$` => $\lim_{ \substack{y \to 0\\x \to\infty}} xy$
+6. 极限运算，符号：`\displaystyle \lim \to \infty \substack`，如：
+`$\displaystyle \lim_{x \to 0} f(x)$` => $\displaystyle \lim_{x \to 0} f(x)$
+`$\displaystyle \lim_{x \to 0^+} f(x) = \infty$` => $\displaystyle \lim_{x \to 0^+} f(x) = \infty$
+`$\displaystyle \lim_{y \to 0,x \to \infty} xy$` => $\displaystyle \lim_{y \to 0,x \to \infty} xy$
 7. 求和运算，符号：`\sum \substack`，如：`$\sum{\substack{x \to \infty\\y\to 0}} xy$` => $\sum{\substack{x \to \infty\\y\to 0}} xy$
 8. 求和运算，符号：`\displaystyle \sum`，如：`$\displaystyle  \sum_{x \to \infty}^{y\to 0} xy$` => $\displaystyle  \sum_{x \to \infty}^{y\to 0} xy$
 9. 积分运算，符号：`\int \mathrm`，如：`$\int_{0}^{\infty}x\mathrm{d}x$` => $\int_{0}^{\infty}x\mathrm{d}x$
@@ -119,7 +135,7 @@ $$
 4 & 5 & 6
 \end{vmatrix}
 $$
-
+> 目前来看，github行内不支持矩阵公式的渲染。
  
 
 
