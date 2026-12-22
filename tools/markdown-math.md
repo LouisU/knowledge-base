@@ -156,7 +156,6 @@ $$
 > 目前来看，github行内不支持矩阵公式的渲染。
  
 
-
 ## 逻辑运算
 1. 等于运算，符号：`=`，如：`$x+y=z$` => $x+y=z$
 2. 大于运算，符号：`>`，如：`$x+y>z$` => $x+y>z$
@@ -172,30 +171,27 @@ $$
 12. 恒定等于运算，符号：`\equiv`，如：`$x+y \equiv z$` => $x+y \equiv z$
 
 
-
-
-
 ## 集合运算
 
 1. 属于运算，符号：`\in`，如：`$x \in y$` => $x \in y$
 2. 不属于运算，符号：`\notin`，如：`$x\notin y$` => $x\notin y$
 3. 不属于运算，符号：`\not\in`，如：`$x\not\in y$` => $x\not\in y$
-4. 子集运算，符号：`\subset`，如：`$x⊂y$` => $x⊂y$
-5. 子集运算，符号：`\supset`，如：`$x⊃y$` => $x⊃y$
-6. 真子集运算，符号：`\subseteq`，如：`$x⊆y$` => $x⊆y$
-7. 非真子集运算，符号：`\subsetneq`，如：`$x⊊y$` => $x⊊y$
-8. 真子集运算，符号：`\supseteq`，如：`$x⊇y$` => $x⊇y$
-9. 非真子集运算，符号：`\supsetneq`，如：`$x⊋y$` => $x⊋y$
-10. 非子集运算，符号：`\not\subset`，如：`$x⊄y$` => $x⊄y$
-11. 非子集运算，符号：`\not\supset`，如：`$x⊅y$` => $x⊅y$
-12. 并集运算，符号：`\cup`，如：`$x∪y$` => $x∪y$
-13. 交集运算，符号：`\cap`，如：`$x∩y$` => $x∩y$
-14. 差集运算，符号：`\setminus`，如：`$x∖y$` => $x∖y$
-15. 同或运算，符号：`\bigodot`，如：`$x⨀y$` => $x⨀y$
-16. 同与运算，符号：`\bigotimes`，如：`$x⨂y$` => $x⨂y$
+4. 子集运算，符号：`\subset`，如：`$x\subset y$` => $x\subset y$
+5. 子集运算，符号：`\supset`，如：`$x\supset y$` => $x\supset y$
+6. 真子集运算，符号：`\subseteq`，如：`$x\subseteq y$` => $x\subseteq y$
+7. 非真子集运算，符号：`\subsetneq`，如：`$x\subsetneq y$` => $x\subsetneq y$
+8. 真子集运算，符号：`\supseteq`，如：`$x\supseteq y$` => $x\supseteq y$
+9. 非真子集运算，符号：`\supsetneq`，如：`$x\supsetneq y$` => $x\supsetneq y$
+10. 非子集运算，符号：`\not\subset`，如：`$x\not\subset y$` => $x\not\subset y$
+11. 非子集运算，符号：`\not\supset`，如：`$x\not\supset y$` => $x\not\supset y$
+12. 并集运算，符号：`\cup`，如：`$x\cup y$` => $x\cup y$
+13. 交集运算，符号：`\cap`，如：`$x\cap y$` => $x\cap y$
+14. 差集运算，符号：`\setminus`，如：`$x\setminus y$` => $x\setminus y$
+15. 同或运算，符号：`\bigodot`，如：`$x\bigodot y$` => $x\bigodot y$
+16. 同与运算，符号：`\bigotimes`，如：`$x\bigotimes y$` => $x\bigotimes y$
 17. 实数集合，符号：`\mathbb{R}`，如：`$\mathbb{R}$` => $\mathbb{R}$
 18. 自然数集合，符号：`\mathbb{Z}`，如：`$\mathbb{Z}$` => $\mathbb{Z}$
-19. 空集，符号：`\emptyset`，如：∅
+19. 空集，符号：`\emptyset`，如：'$\emptyset$' => $\emptyset$
 
 
 
