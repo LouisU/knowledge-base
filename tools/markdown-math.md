@@ -191,7 +191,7 @@ $$
 16. 同与运算，符号：`\bigotimes`，如：`$x\bigotimes y$` => $x\bigotimes y$
 17. 实数集合，符号：`\mathbb{R}`，如：`$\mathbb{R}$` => $\mathbb{R}$
 18. 自然数集合，符号：`\mathbb{Z}`，如：`$\mathbb{Z}$` => $\mathbb{Z}$
-19. 空集，符号：`\emptyset`，如：'$\emptyset$' => $\emptyset$
+19. 空集，符号：`\emptyset`，如：`$\emptyset$` => $\emptyset$
 
 
 
