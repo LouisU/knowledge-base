@@ -436,7 +436,7 @@ import numpy as np
 def sigmoid(x):
     return 1 / (1 + np.exp(-x))
 
-x = np.array(-5.0, 5.0, 01)
+x = np.array(-5.0, 5.0, 0.1)
 y = sigmoid(x)
 plt.plot(x, y)
 plt.ylim(-0.1, 1.1)
@@ -1064,7 +1064,7 @@ epoch：所有批次被处理完一遍，即整个数据集被处理一次
 
 epoch是指整个训练集被完整用来训练一遍。
 epoch与mini-batch的关系：数据集->被分成多个mini-batch->所有min-batch跑完一次 = 1个epoch。
-
+与前面提及到的批处理的不同
 ## 数据微分
 ### 数值微分的定义
 为什么用二元二次方程说明数据微分？权重都是直接乘以信号的，不涉及二元二次吧
